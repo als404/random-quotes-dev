@@ -1,16 +1,105 @@
 const quotes = [
-  'The only way to do great work is to love what you do. - Steve Jobs',
-  'Innovation distinguishes between a leader and a follower. - Steve Jobs',
-  "Your time is limited, so don't waste it living someone else's life. - Steve Jobs",
+  {
+    quote:
+      'Единственный способ добиться успеха в работе — это любить то, что ты делаешь.',
+    author: 'Стив Джобс',
+  },
+  {
+    quote: 'Инновации отличают лидера от последователя.',
+    author: 'Стив Джобс',
+  },
+  {
+    quote:
+      'Ваше время ограничено, так что не тратьте его впустую, живя чужой жизнью.',
+    author: 'Стив Джобс',
+  },
+  {
+    quote:
+      'Не бойтесь ошибаться. Единственный путь к совершенному — это сделать что-то несовершенное.',
+    author: 'Томас Эдисон',
+  },
+  {
+    quote:
+      'То, что вы делаете, не имеет значения, если вы не делаете этого с энтузиазмом.',
+    author: 'Уолт Дисней',
+  },
+  {
+    quote: 'Любите то, что вы делаете, и вы будете делать это хорошо.',
+    author: 'Антуан де Сент-Экзюпери',
+  },
+  {
+    quote:
+      'Успех — это когда вы идёте от неудачи к неудаче, не теряя энтузиазма.',
+    author: 'Уинстон Черчилль',
+  },
+  {
+    quote: 'Самое важное — это не то, куда вы идёте, а то, как вы туда идёте.',
+    author: 'Ральф Уолдо Эмерсон',
+  },
+  {
+    quote: 'Если вы хотите изменить мир — начните с себя.',
+    author: 'Свами Вивекананда',
+  },
+  {
+    quote:
+      'Цель — это не то, куда вы идёте, это то, куда вы направляете свою жизнь.',
+    author: 'Брайан Трейси',
+  },
+  {
+    quote:
+      'Счастье — это когда то, что вы думаете, говорите и делаете — всё это совпадает.',
+    author: 'Ганди',
+  },
+  {
+    quote: 'Не делайте того, что не нравится, и не просите об этом других.',
+    author: 'Конфуций',
+  },
+  {
+    quote: 'То, что ты сегодня можешь сделать, не откладывай на завтра.',
+    author: 'Бенджамин Франклин',
+  },
+  {
+    quote:
+      'Если вы не можете объяснить что-то простым языком, вы не понимаете это хорошо.',
+    author: 'Ричард Фейнман',
+  },
+  {
+    quote: 'Любовь к жизни — вот секрет хорошего здоровья.',
+    author: 'Бернард Шоу',
+  },
+  {
+    quote: 'Счастье — это не цель, это путь.',
+    author: 'Далай-лама',
+  },
+  {
+    quote: 'Пусть каждый день будет началом чего-то нового.',
+    author: 'Мэри Кэшман',
+  },
+  {
+    quote:
+      'Сила — это не способность поднимать тяжести. Это способность подниматься после падения.',
+    author: 'Махатма Ганди',
+  },
+  {
+    quote: 'Самый лучший способ предсказать будущее — это создать его.',
+    author: 'Питер Друкер',
+  },
+  {
+    quote: 'Если вы не можете сделать что-то большим, сделайте это лучше.',
+    author: 'Джордж Сорос',
+  },
 ];
 
-const quoteElement = document.getElementById('quote');
+const quoteElement = document.querySelector('.quote');
+const quoteAuthorElement = document.querySelector('.author');
 const generateBtn = document.getElementById('generate-btn');
 
 function generateRandomQuote() {
   const randomIndex = Math.floor(Math.random() * quotes.length);
   const randomQuote = quotes[randomIndex];
-  quoteElement.textContent = randomQuote;
+  const { quote, author: qouteAuthor } = randomQuote;
+  quoteElement.textContent = quote;
+  quoteAuthorElement.textContent = qouteAuthor;
 }
 
 generateBtn.addEventListener('click', generateRandomQuote);
